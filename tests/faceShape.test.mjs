@@ -3,7 +3,7 @@
  * 运行：npm test
  *
  * 做法：构造已知脸型的"合成关键点"，验证分类与评分是否符合预期。
- * 这类测试也是组员后续调整阈值时的回归保护——改区间后先跑一遍。
+ * 这类测试也是调整阈值时的回归保护——改区间后先跑一遍。
  */
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';

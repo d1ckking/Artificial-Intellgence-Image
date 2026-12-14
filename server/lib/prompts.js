@@ -1,5 +1,5 @@
 /**
- * 提示词模板。集中放在这里，方便组员做提示词工程对比实验。
+ * 提示词模板。集中放在这里，方便做提示词工程对比实验。
  * 改动提示词前请先跑通 tests/ 与 /api/analyze，确认输出 JSON 结构不变。
  */
 import { FACE_TYPES } from '../../shared/faceShape.js';

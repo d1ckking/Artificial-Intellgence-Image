@@ -132,7 +132,7 @@ function round(v, n = 1) {
  * 优点：结论可解释、不会出现"硬阈值"导致的跳变。
  *
  * ⚠️ 区间为经验初值（参考人体测量学常见比例），尚未用标注样本校准。
- *    组员任务：收集 50-100 张标注脸型的照片，用 tools/extract_landmarks.py
+ *    校准方法：收集 50-100 张标注脸型的照片，用 tools/extract_landmarks.py
  *    批量导出指标后重新拟合区间，再回来改这里。
  */
 const PROFILES = {

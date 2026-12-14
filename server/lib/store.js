@@ -5,7 +5,7 @@
  * 兜底：运行环境没有 node:sqlite 时，自动降级为 JSON 文件存储，
  *       保证部署到不同 Node 版本的沙箱都能启动。
  *
- * 这两张表就是报告里「数据库表设计」章节的原型，组员可在此基础上扩展。
+ * 这两张表就是报告里「数据库表设计」章节的原型，可在此基础上扩展。
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';

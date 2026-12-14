@@ -31,15 +31,16 @@ export const config = {
   apiKey: process.env.SF_API_KEY || '',
 
   // 模型选型（均可用环境变量覆盖）
-  // 文本模型：免费，做发型推荐与理由生成
-  textModel: process.env.SF_TEXT_MODEL || 'THUDM/GLM-Z1-9B-0414',
-  // 视觉模型：付费但极便宜，可选；开启后会让大模型对脸型做一次交叉校验
+  // 推荐模型：多模态大模型，同时看到照片与几何指标，推荐理由更贴合本人长相
+  textModel: process.env.SF_TEXT_MODEL || 'Qwen/Qwen3-VL-32B-Instruct',
+  // 交叉校验模型：独立判断一次脸型，与几何算法比对。故意选另一个规格，保证独立性
   visionModel: process.env.SF_VISION_MODEL || 'Qwen/Qwen3-VL-8B-Instruct',
-  useVisionCheck: process.env.SF_USE_VISION_CHECK === '1',
+  // 默认开启；设为 0 关闭
+  useVisionCheck: process.env.SF_USE_VISION_CHECK !== '0',
   // 图像编辑模型：保留本人脸的换发型效果图，¥0.30/张
   editModel: process.env.SF_EDIT_MODEL || 'Qwen/Qwen-Image-Edit-2509',
-  // 兜底生图模型：免费文生图（画不出本人脸，只做参考图）
-  fallbackImageModel: process.env.SF_FALLBACK_IMAGE_MODEL || 'Kwai-Kolors/Kolors',
+  // 兜底生图模型：留空表示不兜底，主模型失败直接报错（当前策略）
+  fallbackImageModel: process.env.SF_FALLBACK_IMAGE_MODEL || '',
 
   // 限流与超时
   requestTimeoutMs: Number(process.env.REQUEST_TIMEOUT_MS || 120000),

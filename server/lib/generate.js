@@ -1,8 +1,9 @@
 /**
  * 换发型效果图生成服务。
  *
- * 主路径：图像编辑模型（Qwen-Image-Edit），输入用户照片 + 提示词，保留本人脸只换发型。
- * 兜底路径：免费文生图模型（Kolors），只能画出"参考图"，结果里会明确标注非本人。
+ * 只使用图像编辑模型（Qwen-Image-Edit）：输入用户照片 + 提示词，保留本人脸只换发型。
+ * 主模型与备用模型都失败时直接报错，不再降级到文生图（文生图画不出本人脸，
+ * 拿一张陌生人的图当"效果图"会误导用户）。
  *
  * 官方限流：图像生成 IPM=2、IPD=400，所以这里做了串行队列 + 最小间隔，
  * 避免前端连续点击直接触发 429。
@@ -12,7 +13,7 @@ import { join } from 'node:path';
 import { mkdir } from 'node:fs/promises';
 import { config, ROOT } from '../config.js';
 import { generateImage, downloadImage } from './siliconflow.js';
-import { buildEditPrompt, buildFallbackPrompt } from './prompts.js';
+import { buildEditPrompt } from './prompts.js';
 
 export const UPLOAD_DIR = join(ROOT, 'uploads');
 await mkdir(UPLOAD_DIR, { recursive: true });
@@ -104,24 +105,9 @@ async function runJob(job, imageDataUrl) {
     }
   }
 
-  // 2) 兜底：文生图参考图（不是本人脸，界面会明确提示）
-  try {
-    const { url } = await generateImage({
-      model: config.fallbackImageModel,
-      prompt: buildFallbackPrompt(job.hairstylePrompt, job.shapeName),
-      imageSize: '1024x1024',
-    });
-    await downloadImage(url, filePath);
-    job.status = 'done';
-    job.model = config.fallbackImageModel;
-    job.imageUrl = `/uploads/${job.id}.jpg`;
-    job.note = '图像编辑模型不可用，当前为文生图参考图，并非用户本人';
-    job.updatedAt = Date.now();
-    return job;
-  } catch (e) {
-    job.status = 'failed';
-    job.error = `图像编辑失败：${lastError?.message || ''}；兜底生图失败：${e.message}`;
-    job.updatedAt = Date.now();
-    return job;
-  }
+  // 2) 全部失败：直接报错（不降级到文生图，避免给出"非本人"的假效果图）
+  job.status = 'failed';
+  job.error = `图像编辑失败：${lastError?.message || '未知错误'}。可稍后重试，或联系管理员检查模型额度与限流。`;
+  job.updatedAt = Date.now();
+  return job;
 }

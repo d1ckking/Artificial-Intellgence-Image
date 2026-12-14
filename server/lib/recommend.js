@@ -101,13 +101,21 @@ export async function recommend({ metrics, shape, score, imageDataUrl }) {
   }
 
   try {
+    const promptText = buildRecommendUserPrompt({ metrics, shape, score, library: HAIRSTYLES, crossCheck });
+    // 推荐模型是多模态时，把照片一起传过去，让它观察到指标之外的信息（发量、五官、气质）
+    const isMultimodal = /VL|Omni/i.test(config.textModel);
+    const userContent =
+      isMultimodal && imageDataUrl
+        ? [{ type: 'image_url', image_url: { url: imageDataUrl, detail: 'high' } }, { type: 'text', text: promptText }]
+        : promptText;
+
     const { content, usage, model } = await chatCompletion({
       model: config.textModel,
       messages: [
         { role: 'system', content: RECOMMEND_SYSTEM },
-        { role: 'user', content: buildRecommendUserPrompt({ metrics, shape, score, library: HAIRSTYLES }) },
+        { role: 'user', content: userContent },
       ],
-      maxTokens: 2400, // GLM-Z1 等推理模型会占用大量 reasoning tokens，留足余量避免 JSON 被截断
+      maxTokens: 2400, // 推理类模型会占用大量 reasoning tokens，留足余量避免 JSON 被截断
       temperature: 0.4,
     });
     const parsed = parseJsonFromText(content);

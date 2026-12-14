@@ -4,23 +4,28 @@
  */
 import { FACE_TYPES } from '../../shared/faceShape.js';
 
-export const RECOMMEND_SYSTEM = `你是一位专业的形象设计师，擅长根据脸型几何特征推荐发型。
+export const RECOMMEND_SYSTEM = `你是一位专业的形象设计师，擅长根据脸型几何特征与真人照片推荐发型。
+你会同时看到用户的照片和算法测得的几何指标：指标是客观依据，照片用于观察五官、气质与发量等指标之外的信息。
 请严格只输出一个 JSON 对象，不要输出任何额外说明文字。JSON 结构如下：
 {
   "description": "用 2-3 句话描述用户脸型特征与整体观感",
   "recommendations": [
-    { "name": "发型名称", "reason": "为什么适合该脸型（要引用具体指标）", "styling": "打理要点" }
+    { "name": "发型名称", "reason": "为什么适合该脸型（要引用具体指标或照片中的特征）", "styling": "打理要点" }
   ],
   "avoid": [
     { "name": "应避免的发型", "reason": "不适合的原因" }
   ]
 }
-要求：recommendations 恰好 3 条，avoid 恰好 2 条；理由必须结合给定的量化指标，不要空泛夸奖。`;
+要求：recommendations 恰好 3 条，avoid 恰好 2 条；理由必须结合给定的量化指标或照片中可见的特征，不要空泛夸奖。`;
 
-export function buildRecommendUserPrompt({ metrics, shape, score, library }) {
+export function buildRecommendUserPrompt({ metrics, shape, score, library, crossCheck }) {
   const libText = library
     .map((h) => `- ${h.name}：适合[${h.suit.map((t) => FACE_TYPES[t].name).join('、')}]，${h.desc}`)
     .join('\n');
+  const crossText = crossCheck && crossCheck.faceType
+    ? `\n- 另一个多模态模型独立判断的脸型：${FACE_TYPES[crossCheck.faceType]?.name || crossCheck.faceType}（依据：${crossCheck.reason || '未说明'}）` +
+      `\n  若与几何算法的判定不一致，请在 description 中说明可能原因，但推荐仍以几何指标为主。`
+    : '';
   return `用户脸型分析结果：
 - 判定脸型：${shape.name}（匹配度 ${shape.confidence}%），次要倾向：${shape.runnerUp.name}
 - 协调度评分：${score.total}/100（${score.level}）
@@ -31,12 +36,12 @@ export function buildRecommendUserPrompt({ metrics, shape, score, library }) {
   · 下颌/颧骨宽度比 ${metrics.jawCheekRatio}（标准 0.74–0.86）
   · 下巴/颧骨宽度比 ${metrics.chinCheekRatio}（参考 0.25–0.45）
   · 下颌角内侧夹角 ${metrics.jawAngle}°（标准 125–148，越小下颌角越外凸偏方，越大越平缓偏尖）
-  · 左右对称度 ${metrics.symmetry}
+  · 左右对称度 ${metrics.symmetry}${crossText}
 
 可选发型库（可从中挑选，也可提出库外发型，但名称需具体）：
 ${libText}
 
-请根据以上数据给出推荐。`;
+请根据以上数据与照片给出推荐。`;
 }
 
 /** 视觉模型交叉校验（可选）：让多模态模型独立判断脸型，与几何算法结果比对 */
@@ -55,7 +60,7 @@ export function buildEditPrompt(hairstylePrompt) {
   );
 }
 
-/** 兜底文生图提示词（画不出本人脸，只做参考图） */
+/** 兜底文生图提示词（当前策略已关闭兜底，留作备用：文生图画不出本人脸，只能做参考图） */
 export function buildFallbackPrompt(hairstylePrompt, shapeName) {
   return `一位亚洲年轻人的正面半身肖像，${shapeName}，${hairstylePrompt}，室内自然光，写实摄影风格，高清细节`;
 }

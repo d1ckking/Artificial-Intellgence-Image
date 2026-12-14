@@ -213,7 +213,16 @@ function renderScore(analysis) {
 function renderRecommendations(rec) {
   $('recommendSection').classList.remove('hidden');
   const srcLabel = rec.source === 'llm' ? `由大模型生成（${rec.model || ''}）` : '大模型不可用，已使用本地规则推荐';
-  $('recMeta').innerHTML = `<span class="badge">${srcLabel}</span>`;
+  let meta = `<span class="badge">${srcLabel}</span>`;
+  // 多模态模型的独立脸型判断，与几何算法交叉比对
+  if (rec.crossCheck && rec.crossCheck.faceType) {
+    const ccName = FACE_TYPES[rec.crossCheck.faceType]?.name || rec.crossCheck.faceType;
+    const same = rec.crossCheck.faceType === state.analysis?.shape?.type;
+    meta += `<span class="badge">多模态模型独立判断：${ccName}${same ? '（与算法一致）' : '（与算法不一致）'}</span>`;
+  } else if (rec.crossCheck && rec.crossCheck.error) {
+    meta += `<span class="badge">交叉校验未完成</span>`;
+  }
+  $('recMeta').innerHTML = meta;
   $('recDescription').textContent = rec.description || '';
 
   state.recommendations = rec.recommendations || [];

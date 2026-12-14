@@ -1,0 +1,14 @@
+{
+  "name": "facefit",
+  "version": "0.1.0",
+  "description": "脸型分析 + 发型推荐 + 换发型效果图（课程设计 MVP）",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node tests/faceShape.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

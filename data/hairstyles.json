@@ -1,0 +1,92 @@
+[
+  {
+    "id": "side-part-textured",
+    "name": "侧分纹理短发",
+    "suit": ["round", "square", "oval"],
+    "avoid": ["long"],
+    "desc": "顶部蓬松、两侧修短，露出部分额头，纵向拉长脸部线条",
+    "styling": "吹风时用圆梳把顶部吹蓬，发尾用发蜡抓出纹理，两侧每 3 周修剪一次",
+    "prompt": "侧分纹理短发，顶部蓬松有层次，两侧修剪短，露出部分额头"
+  },
+  {
+    "id": "textured-perm-short",
+    "name": "纹理烫短发",
+    "suit": ["round", "square", "heart"],
+    "avoid": ["diamond"],
+    "desc": "3-5cm 长度的蓬松纹理，弱化脸部横向宽度，转移下颌角焦点",
+    "styling": "洗后吹至八成干，用发泥抓出蓬松感，避免贴头皮",
+    "prompt": "纹理烫短发，长度约 4 厘米，蓬松微卷，层次分明"
+  },
+  {
+    "id": "long-layered-side",
+    "name": "侧分层次中长发",
+    "suit": ["square", "diamond", "heart"],
+    "avoid": ["round"],
+    "desc": "侧分刘海平衡额头宽度，层次剪裁柔化下颌与下巴线条",
+    "styling": "用尖尾梳分出侧分弧度，定期修剪层次防止发尾毛躁",
+    "prompt": "侧分层次中长发，长度到肩膀，刘海自然侧分，发尾有层次"
+  },
+  {
+    "id": "air-bangs-medium",
+    "name": "空气刘海 medium 长",
+    "suit": ["long", "oval", "diamond"],
+    "avoid": ["round"],
+    "desc": "轻薄空气刘海缩短中庭视觉长度，横向增加脸部宽度",
+    "styling": "刘海用吹风机逆向吹出空气感，出油后及时清洗",
+    "prompt": "空气刘海及肩中长发，刘海轻薄透气，发尾自然内扣"
+  },
+  {
+    "id": "curtain-bangs",
+    "name": "八字刘海短发",
+    "suit": ["square", "round", "heart", "diamond"],
+    "avoid": ["long"],
+    "desc": "中分八字刘海修饰颧骨与下颌角，让脸型轮廓更柔和",
+    "styling": "用卷筒梳把刘海两侧吹出弧度，保持发根蓬松",
+    "prompt": "中分八字刘海短发，刘海向两侧自然垂落并带弧度，修饰颧骨"
+  },
+  {
+    "id": "slick-back",
+    "name": "微卷背头",
+    "suit": ["oval", "square", "diamond"],
+    "avoid": ["round", "long"],
+    "desc": "把头发整体向后梳，露出完整额头与轮廓，凸显五官立体感",
+    "styling": "使用发胶或发油向后梳，用吹风机固定走向",
+    "prompt": "微卷背头，头发整体向后梳，露出额头，发丝带自然弧度"
+  },
+  {
+    "id": "bob",
+    "name": "内扣波波头",
+    "suit": ["long", "oval", "heart"],
+    "avoid": ["round", "square"],
+    "desc": "发尾内扣在视觉上增加横向宽度，平衡偏长的脸型",
+    "styling": "用圆梳配合吹风机把发尾吹成内扣弧度",
+    "prompt": "内扣波波头，长度到下巴，发尾整齐内扣"
+  },
+  {
+    "id": "long-wave",
+    "name": "长微卷发",
+    "suit": ["oval", "square", "heart", "diamond"],
+    "avoid": ["long"],
+    "desc": "长卷发在两侧形成纵向延伸，柔化下颌角与颧骨",
+    "styling": "用卷发棒做出大波浪，避免卷度过于细碎",
+    "prompt": "长微卷发，长度过肩，宽松大波浪卷度"
+  },
+  {
+    "id": "short-pixie",
+    "name": "精灵短发",
+    "suit": ["oval", "heart", "diamond"],
+    "avoid": ["round", "square"],
+    "desc": "极短发型凸显五官与脸型轮廓，适合线条本身协调的脸",
+    "styling": "用少量发蜡抓出碎发层次，保持顶部蓬松",
+    "prompt": "精灵短发，两侧极短，顶部有碎发层次"
+  },
+  {
+    "id": "high-volume-top",
+    "name": "高颅顶蓬松短发",
+    "suit": ["round", "long", "oval"],
+    "avoid": ["heart"],
+    "desc": "拉高颅顶比例，在视觉上纵向延长脸部，改善头脸比",
+    "styling": "吹风时把发根吹起，使用蓬松粉或干发喷雾",
+    "prompt": "高颅顶蓬松短发，发根立起，顶部高度明显，两侧干净"
+  }
+]
